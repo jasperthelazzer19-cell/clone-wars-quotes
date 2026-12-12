@@ -164,7 +164,7 @@ function show(){
   const words=q.us.split(" ").map((w,k)=>`<span class="w" style="transition-delay:${(k*0.045).toFixed(3)}s">${w}</span>`).join(" ");
   echo.style.setProperty("--after",(q.us.split(" ").length*0.045+.2).toFixed(2)+"s");
   echo.classList.remove("show");
-  echo.innerHTML=`<div class="lab">In America</div><q>${words}</q><div class="who">${q.who}</div><p class="why">${q.why}</p>`;
+  echo.innerHTML=`<div class="lab">In America</div><q>${words}</q><div class="who">${q.who}</div>`;
   hint.hidden=false;
 }
 let revealed=false; const hint=document.getElementById("tap");
