@@ -24,7 +24,7 @@ header{text-align:center}
 h1{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(28px,4.6vw,50px);line-height:1;margin:0;letter-spacing:.06em}
 .sub{color:var(--dim);font-size:15px;margin:12px 0 0}
 .machine{position:relative;margin-top:36px;width:min(860px,100%)}
-.window{position:relative;height:var(--slot);overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.window{position:relative;height:var(--slot);overflow:hidden}
 .window::before,.window::after{content:"";position:absolute;left:0;right:0;height:40px;z-index:2;pointer-events:none}
 .window::before{top:0;background:linear-gradient(var(--space),transparent)}
 .window::after{bottom:0;background:linear-gradient(transparent,var(--space))}
@@ -80,6 +80,9 @@ h1{animation:recede 2s cubic-bezier(.16,.84,.24,1) both}
 .tap{animation:fadeUp .8s ease both, pulse 2.4s ease-in-out 2.6s infinite}
 @keyframes pulse{50%{opacity:.45}}
 @media (prefers-reduced-motion:reduce){h1,.sub,.machine,.controls,.dots,.tap{animation:none}.grain{animation:none}.echo q .w{transition:none}}
+header{transition:opacity .35s ease,transform .35s ease}
+body.spinning header{opacity:0;transform:translateY(-12px)}
+.dots[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -97,17 +100,15 @@ h1{animation:recede 2s cubic-bezier(.16,.84,.24,1) both}
   </div>
 
   <div class="controls">
-    <button id="prev" aria-label="Previous quote">↑ Prev</button>
+    
     <button id="spin" class="spin">Spin</button>
-    <button id="next" aria-label="Next quote">Next ↓</button>
+    
   </div>
-  <div class="dots" id="dots" aria-label="Choose a quote"></div>
+  <div class="dots" id="dots" hidden></div>
   <div class="tap" id="tap">Click the quote to see the American version</div>
   <section class="echo hide" id="echo" aria-live="polite"></section>
 
   <div class="hint">↑ ↓ keys or scroll to roll · space to spin</div>
-
-  <footer>USG&amp;E Final Project · Star Wars: The Clone Wars vs. the US Government · Opening quotes checked against Wookieepedia</footer>
 </div>
 
 <script>
@@ -187,13 +188,11 @@ function spin(){
   pos=curI; place(pos,0); void reel.offsetHeight;
   echo.classList.add("hide"); hint.hidden=true;
   pos = Q.length*20 + target; // ~20 full loops
-  reel.classList.add("spinning"); window.__warp=14;
+  reel.classList.add("spinning"); document.body.classList.add("spinning"); window.__warp=14;
   place(pos, reduce?0:1500, "cubic-bezier(.05,.9,.2,1)");
   setTimeout(()=>reel.classList.remove("spinning"), reduce?0:900);
-  setTimeout(()=>{ show(); recenter(); busy=false; const wn=document.querySelector(".window"); wn.classList.remove("landed"); void wn.offsetWidth; wn.classList.add("landed"); }, reduce?0:1550);
+  setTimeout(()=>{ document.body.classList.remove("spinning"); show(); recenter(); busy=false; const wn=document.querySelector(".window"); wn.classList.remove("landed"); void wn.offsetWidth; wn.classList.add("landed"); }, reduce?0:1550);
 }
-document.getElementById("prev").onclick=()=>step(-1);
-document.getElementById("next").onclick=()=>step(1);
 document.getElementById("spin").onclick=spin;
 document.querySelector(".window").addEventListener("click",reveal);
 document.querySelector(".window").addEventListener("keydown",e=>{if(e.key==="Enter")reveal()});
