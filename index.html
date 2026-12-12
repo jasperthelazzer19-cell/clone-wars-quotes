@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Echoes of the Republic · Quotes</title>
+<meta name="description" content="A quote roller: the opening lessons of The Clone Wars, paired with the American leaders who gave the same warnings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;700;800&family=Exo+2:ital,wght@0,400;0,600;1,400;1,600&display=swap">
+<style>
+:root{
+  --space:#02030a; --ink:#e9edf7; --dim:#97a1bd; --gold:#ffe81f; --blue:#4bd5ff; --red:#ff5a4e;
+  --glass:rgba(10,16,34,.7); --edge:rgba(120,160,255,.22);
+  --display:"Oxanium","Arial Narrow",sans-serif; --body:"Exo 2",system-ui,sans-serif;
+  --slot:300px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--space);color:var(--ink);font-family:var(--body);overflow-x:hidden}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+.page{position:relative;z-index:1;min-height:100%;display:flex;flex-direction:column;align-items:center;
+  padding:max(24px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
+header{text-align:center;max-width:860px}
+.kicker{font-family:var(--display);font-weight:700;letter-spacing:.32em;text-transform:uppercase;font-size:12px;color:var(--gold)}
+h1{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(32px,6vw,70px);line-height:.95;margin:12px 0 10px;letter-spacing:.04em;color:var(--gold);text-shadow:0 0 24px rgba(255,232,31,.25)}
+.sub{color:var(--dim);font-size:clamp(15px,1.7vw,18px);max-width:60ch;margin:0 auto;line-height:1.5}
+
+/* Roller */
+.machine{position:relative;margin-top:34px;width:min(980px,100%)}
+.window{position:relative;height:var(--slot);overflow:hidden;border-radius:16px;background:var(--glass);border:1px solid var(--edge);
+  box-shadow:0 20px 60px rgba(0,0,0,.55), inset 0 0 40px rgba(75,213,255,.06);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.window::before,.window::after{content:"";position:absolute;left:0;right:0;height:46px;z-index:2;pointer-events:none}
+.window::before{top:0;background:linear-gradient(var(--space),transparent)}
+.window::after{bottom:0;background:linear-gradient(transparent,var(--space))}
+.reel{position:absolute;left:0;right:0;top:0;will-change:transform}
+.slot{height:var(--slot);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:28px 36px;gap:14px}
+.ep{font-family:var(--display);font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--blue)}
+.cw{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(22px,3.6vw,38px);line-height:1.12;letter-spacing:.03em;max-width:24ch;margin:0;text-wrap:balance}
+.marker{position:absolute;top:50%;transform:translateY(-50%);width:0;height:0;border-top:12px solid transparent;border-bottom:12px solid transparent;z-index:3}
+.marker.l{left:-18px;border-left:14px solid var(--gold)} .marker.r{right:-18px;border-right:14px solid var(--gold)}
+
+.echo{margin-top:20px;width:min(980px,100%);background:rgba(255,90,78,.07);border:1px solid rgba(255,90,78,.32);border-radius:14px;padding:22px 30px;text-align:center;
+  min-height:150px;display:flex;flex-direction:column;justify-content:center;gap:10px;transition:opacity .35s ease,transform .35s ease}
+.echo.hide{opacity:0;transform:translateY(8px)}
+.echo .lab{font-family:var(--display);font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--red)}
+.echo q{font-style:italic;font-size:clamp(18px,2.3vw,24px);line-height:1.4;quotes:"\201C" "\201D"}
+.echo .who{font-family:var(--display);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.echo .why{font-size:15px;color:var(--ink);opacity:.85;max-width:70ch;margin:4px auto 0;line-height:1.5}
+
+.controls{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap;justify-content:center}
+.controls button{all:unset;cursor:pointer;font-family:var(--display);font-weight:700;font-size:14px;letter-spacing:.18em;text-transform:uppercase;padding:12px 20px;border-radius:8px;border:1px solid var(--edge);color:var(--ink);background:rgba(10,16,34,.6)}
+.controls button:hover,.controls button:focus-visible{border-color:var(--blue);box-shadow:0 0 14px rgba(75,213,255,.35)}
+.controls .spin{background:var(--gold);color:#111;border-color:var(--gold)}
+.controls .spin:hover,.controls .spin:focus-visible{box-shadow:0 0 22px rgba(255,232,31,.6)}
+.controls button[disabled]{opacity:.4;pointer-events:none}
+.dots{display:flex;gap:8px;margin-top:18px}
+.dots button{all:unset;cursor:pointer;width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.25)}
+.dots button[aria-current="true"]{background:var(--gold);box-shadow:0 0 8px var(--gold)}
+.dots button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.hint{margin-top:12px;color:var(--dim);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase}
+footer{margin-top:auto;padding-top:34px;text-align:center;color:var(--dim);font-size:12.5px}
+@media (max-width:640px){:root{--slot:260px}.slot{padding:22px 18px}.marker{display:none}.echo{padding:18px}}
+</style>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="page">
+  <header>
+    <div class="kicker">The Clone Wars &nbsp;vs.&nbsp; The United States</div>
+    <h1>Echoes of the Republic</h1>
+    <p class="sub">Every episode of <em>The Clone Wars</em> opens with a one-line lesson before anything happens. American leaders gave the same warnings, some of them centuries earlier. Spin the roller.</p>
+  </header>
+
+  <div class="machine">
+    <span class="marker l" aria-hidden="true"></span><span class="marker r" aria-hidden="true"></span>
+    <div class="window" aria-live="polite"><div class="reel" id="reel"></div></div>
+  </div>
+
+  <section class="echo" id="echo" aria-live="polite"></section>
+
+  <div class="controls">
+    <button id="prev" aria-label="Previous quote">▲ Prev</button>
+    <button id="spin" class="spin">Spin</button>
+    <button id="next" aria-label="Next quote">Next ▼</button>
+  </div>
+  <div class="dots" id="dots" aria-label="Choose a quote"></div>
+  <div class="hint">↑ ↓ keys or scroll to roll · space to spin</div>
+
+  <footer>USG&amp;E Final Project · Star Wars: The Clone Wars vs. the US Government · Opening quotes checked against Wookieepedia</footer>
+</div>
+
+<script>
+const Q = [
+ { cw:"Greed and fear of loss are the roots that lead to the tree of evil.", ep:"Season 1 · Episode 13 · “Jedi Crash”",
+   us:"We must guard against the acquisition of unwarranted influence, whether sought or unsought, by the military-industrial complex.", who:"Dwight D. Eisenhower · Farewell Address, 1961",
+   why:"The Banking Clan funded both sides of the Clone Wars. Eisenhower, a five-star general, warned that people who profit from war could steer the government toward it." },
+ { cw:"Fear is a malleable weapon.", ep:"Season 5 · Episode 2 · “A War on Two Fronts”",
+   us:"Those who would give up essential Liberty, to purchase a little temporary Safety, deserve neither Liberty nor Safety.", who:"Benjamin Franklin · 1755",
+   why:"The Senate handed Palpatine emergency powers out of fear of the Separatists. After 9/11, Congress passed the Patriot Act out of the same kind of fear." },
+ { cw:"Most powerful is he who controls his own power.", ep:"Season 1 · Episode 10 · “Lair of Grievous”",
+   us:"If men were angels, no government would be necessary.", who:"James Madison · Federalist No. 51, 1788",
+   why:"Madison argued that government has to be built to control itself, since leaders won't. The Republic had nothing stopping Palpatine from taking more." },
+ { cw:"Those who enforce the law must obey the law.", ep:"Season 3 · Episode 6 · “The Academy”",
+   us:"A government of laws, and not of men.", who:"John Adams · Massachusetts Constitution, 1780",
+   why:"Nixon later claimed that when the president does it, it isn't illegal. The Supreme Court disagreed 8–0 in United States v. Nixon (1974)." },
+ { cw:"In war, truth is the first casualty.", ep:"Season 2 · Episode 14 · “Duchess of Mandalore”",
+   us:"Only a free and unrestrained press can effectively expose deception in government.", who:"Justice Hugo Black · New York Times v. United States, 1971",
+   why:"The Jedi covered up where the clone army came from. In the US, the press published the Pentagon Papers, and the Supreme Court backed it." },
+ { cw:"Disobedience is a demand for change.", ep:"Season 5 · Episode 5 · “Tipping Points”",
+   us:"One has a moral responsibility to disobey unjust laws.", who:"Martin Luther King Jr. · Letter from Birmingham Jail, 1963",
+   why:"The 501st disobeyed General Krell once they learned the truth. Hugh Thompson refused to let the My Lai massacre continue. The chip took that choice away from the clones." },
+ { cw:"The enemy of my enemy is my friend.", ep:"Season 4 · Episode 22 · “Revenge”",
+   us:"It is our true policy to steer clear of permanent alliances with any portion of the foreign world.", who:"George Washington · Farewell Address, 1796",
+   why:"Maul teamed up with Death Watch and then betrayed them. The US armed Afghan fighters against the Soviets in the 1980s, and some of those groups later became enemies." },
+ { cw:"When surrounded by war, one must eventually choose a side.", ep:"Season 1 · Episode 14 · “Defenders of Peace”",
+   us:"A house divided against itself cannot stand.", who:"Abraham Lincoln · 1858",
+   why:"The Separatist crisis split the galaxy in two. Lincoln warned that the same kind of split could destroy the United States, three years before the Civil War." }
+];
+
+const reel=document.getElementById("reel"), echo=document.getElementById("echo"), dots=document.getElementById("dots");
+const COPIES=5; // repeat the list so the reel can spin far
+const total=Q.length*COPIES;
+for(let k=0;k<total;k++){
+  const q=Q[k%Q.length]; const d=document.createElement("div"); d.className="slot";
+  d.innerHTML=`<div class="ep">${q.ep}</div><p class="cw">“${q.cw}”</p>`; reel.appendChild(d);
+}
+Q.forEach((q,i)=>{const b=document.createElement("button"); b.setAttribute("aria-label","Quote "+(i+1)); b.onclick=()=>go(i, false); dots.appendChild(b);});
+
+const slotH=()=>document.querySelector(".slot").offsetHeight;
+let pos=Q.length*2; // start in the middle copy
+let busy=false;
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function place(p, dur, ease){
+  reel.style.transition = dur? `transform ${dur}ms ${ease||"cubic-bezier(.2,.8,.2,1)"}` : "none";
+  reel.style.transform = `translateY(${-p*slotH()}px)`;
+}
+function show(){
+  const i=((pos%Q.length)+Q.length)%Q.length, q=Q[i];
+  [...dots.children].forEach((b,k)=>b.setAttribute("aria-current",k===i));
+  echo.classList.add("hide");
+  setTimeout(()=>{
+    echo.innerHTML=`<div class="lab">Echoed in America</div><q>${q.us}</q><div class="who">${q.who}</div><p class="why">${q.why}</p>`;
+    echo.classList.remove("hide");
+  }, 250);
+}
+function recenter(){ // keep pos inside the middle copy so we never run out of reel
+  const i=((pos%Q.length)+Q.length)%Q.length; pos=Q.length*2+i; place(pos,0);
+}
+function step(d){
+  if(busy) return; busy=true; pos+=d; place(pos, reduce?0:450); show();
+  setTimeout(()=>{recenter(); busy=false;}, reduce?0:470);
+}
+function go(i){
+  if(busy) return; busy=true;
+  const curI=((pos%Q.length)+Q.length)%Q.length; pos+= (i-curI); place(pos, reduce?0:500); show();
+  setTimeout(()=>{recenter(); busy=false;}, reduce?0:520);
+}
+function spin(){
+  if(busy) return; busy=true;
+  const curI=((pos%Q.length)+Q.length)%Q.length;
+  let target; do{ target=Math.floor(Math.random()*Q.length);}while(target===curI);
+  const from=Q.length*0+curI; place(from,0); // jump to first copy (same quote, no visual change)
+  pos=from;
+  void reel.offsetHeight;
+  pos = Q.length*3 + target; // roll forward through ~3 copies
+  echo.classList.add("hide");
+  place(pos, reduce?0:2600, "cubic-bezier(.12,.75,.15,1)");
+  setTimeout(()=>{ show(); recenter(); busy=false; }, reduce?0:2650);
+}
+document.getElementById("prev").onclick=()=>step(-1);
+document.getElementById("next").onclick=()=>step(1);
+document.getElementById("spin").onclick=spin;
+document.addEventListener("keydown",e=>{
+  if(e.key==="ArrowDown"){e.preventDefault();step(1)}
+  if(e.key==="ArrowUp"){e.preventDefault();step(-1)}
+  if(e.key===" " && document.activeElement.tagName!=="BUTTON"){e.preventDefault();spin()}
+});
+let wheelLock=0;
+document.querySelector(".window").addEventListener("wheel",e=>{e.preventDefault(); const now=Date.now(); if(now-wheelLock<500) return; wheelLock=now; step(e.deltaY>0?1:-1);},{passive:false});
+let ty=null; const win=document.querySelector(".window");
+win.addEventListener("touchstart",e=>{ty=e.touches[0].clientY},{passive:true});
+win.addEventListener("touchend",e=>{ if(ty===null) return; const dy=ty-e.changedTouches[0].clientY; if(Math.abs(dy)>30) step(dy>0?1:-1); ty=null;});
+addEventListener("resize",()=>place(pos,0));
+place(pos,0); show();
+
+/* Starfield (warp-style drift toward the viewer) */
+(function(){
+  const c=document.getElementById("stars"), x=c.getContext("2d");
+  let w,h,stars=[],dpr=Math.min(devicePixelRatio||1,2);
+  function size(){ w=innerWidth; h=innerHeight; c.width=w*dpr; c.height=h*dpr; x.setTransform(dpr,0,0,dpr,0,0);
+    stars=[]; const n=Math.round(w*h/2400);
+    for(let i=0;i<n;i++) stars.push({x:(Math.random()-.5)*w,y:(Math.random()-.5)*h,z:Math.random()*w});
+  }
+  function frame(){
+    x.fillStyle="rgba(2,3,10,.9)"; x.fillRect(0,0,w,h);
+    const cx=w/2, cy=h/2;
+    for(const s of stars){
+      if(!reduce){ s.z-=0.9; if(s.z<1){ s.z=w; s.x=(Math.random()-.5)*w; s.y=(Math.random()-.5)*h; } }
+      const k=128/s.z*2.2, px=s.x*k+cx, py=s.y*k+cy;
+      if(px<0||px>w||py<0||py>h) continue;
+      const r=Math.max(.3,(1-s.z/w)*2), a=Math.min(1,(1-s.z/w)*1.4);
+      x.fillStyle=`rgba(255,255,255,${a})`; x.fillRect(px,py,r,r);
+    }
+    if(!reduce) requestAnimationFrame(frame);
+  }
+  addEventListener("resize",()=>{size(); if(reduce) frame();});
+  size(); frame();
+})();
+</script>
+</body>
+</html>
