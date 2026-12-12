@@ -84,6 +84,8 @@ h1{animation:recede 2s cubic-bezier(.16,.84,.24,1) both}
 header{transition:opacity .35s ease,transform .35s ease}
 body.spinning header{opacity:0;transform:translateY(-12px)}
 .dots[hidden]{display:none}
+.echo q{quotes:none}
+.echo q::before,.echo q::after{content:none}
 </style>
 </head>
 <body>
@@ -162,7 +164,7 @@ function show(){
   const i=((pos%Q.length)+Q.length)%Q.length, q=Q[i];
   [...dots.children].forEach((b,k)=>b.setAttribute("aria-current",k===i));
   echo.classList.add("hide"); revealed=false;
-  const words=q.us.split(" ").map((w,k)=>`<span class="w" style="transition-delay:${(k*0.045).toFixed(3)}s">${w}</span>`).join(" ");
+  const words=("\u201C"+q.us+"\u201D").split(" ").map((w,k)=>`<span class="w" style="transition-delay:${(k*0.045).toFixed(3)}s">${w}</span>`).join(" ");
   echo.style.setProperty("--after",(q.us.split(" ").length*0.045+.2).toFixed(2)+"s");
   echo.classList.remove("show");
   echo.innerHTML=`<div class="lab">In America</div><q>${words}</q><div class="who">${q.who}</div>`;
