@@ -188,10 +188,10 @@ function spin(){
   pos=curI; place(pos,0); void reel.offsetHeight;
   echo.classList.add("hide"); hint.hidden=true;
   pos = Q.length*20 + target; // ~20 full loops
-  reel.classList.add("spinning"); document.body.classList.add("spinning"); window.__warp=14;
-  place(pos, reduce?0:1500, "cubic-bezier(.05,.9,.2,1)");
-  setTimeout(()=>reel.classList.remove("spinning"), reduce?0:900);
-  setTimeout(()=>{ document.body.classList.remove("spinning"); show(); recenter(); busy=false; const wn=document.querySelector(".window"); wn.classList.remove("landed"); void wn.offsetWidth; wn.classList.add("landed"); }, reduce?0:1550);
+  reel.classList.add("spinning"); document.body.classList.add("spinning"); window.__warp=10;
+  place(pos, reduce?0:3200, "cubic-bezier(.1,.75,.15,1)");
+  setTimeout(()=>reel.classList.remove("spinning"), reduce?0:2200);
+  setTimeout(()=>{ document.body.classList.remove("spinning"); show(); recenter(); busy=false; const wn=document.querySelector(".window"); wn.classList.remove("landed"); void wn.offsetWidth; wn.classList.add("landed"); }, reduce?0:3250);
 }
 document.getElementById("spin").onclick=spin;
 document.querySelector(".window").addEventListener("click",reveal);
@@ -219,7 +219,7 @@ place(pos,0); show();
   }
   function frame(){
     x.fillStyle="rgba(2,3,10,.9)"; x.fillRect(0,0,w,h);
-    window.__warp=1+((window.__warp||1)-1)*0.96;
+    window.__warp=1+((window.__warp||1)-1)*0.98;
     const cx=w/2, cy=h/2;
     for(const s of stars){
       if(!reduce){ s.z-=0.9*window.__warp; if(s.z<1){ s.z=w; s.x=(Math.random()-.5)*w; s.y=(Math.random()-.5)*h; } }
