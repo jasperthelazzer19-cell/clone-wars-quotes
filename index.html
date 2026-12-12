@@ -114,9 +114,13 @@ h1{color:#ffe81f;-webkit-text-stroke:0;font-weight:700;font-size:clamp(38px,6vw,
 #intro p{font-size:clamp(26px,3.8vw,40px)}
 .page{zoom:1.12}
 @media (max-width:700px){.page{zoom:1}}
+.fresh .reel{opacity:0}
+.reel{transition:opacity .4s ease}
+.fresh .tap{display:none}
+.fresh .window{cursor:default}
 </style>
 </head>
-<body>
+<body class="fresh">
 <canvas id="stars" aria-hidden="true"></canvas>
 
 <div class="page">
@@ -199,7 +203,7 @@ function show(){
   hint.hidden=false;
 }
 let revealed=false; const hint=document.getElementById("tap");
-function reveal(){ if(busy||revealed) return; revealed=true; echo.classList.remove("hide"); void echo.offsetWidth; echo.classList.add("show"); hint.hidden=true; }
+function reveal(){ if(busy||revealed||document.body.classList.contains("fresh")) return; revealed=true; echo.classList.remove("hide"); void echo.offsetWidth; echo.classList.add("show"); hint.hidden=true; }
 function recenter(){ // keep pos inside the middle copy so we never run out of reel
   const i=((pos%Q.length)+Q.length)%Q.length; pos=Q.length*2+i; place(pos,0);
 }
@@ -213,7 +217,7 @@ function go(i){
   setTimeout(()=>{recenter(); busy=false;}, reduce?0:520);
 }
 function spin(){
-  if(busy) return; busy=true;
+  if(busy) return; busy=true; document.body.classList.remove("fresh");
   const curI=((pos%Q.length)+Q.length)%Q.length;
   let target; do{ target=Math.floor(Math.random()*Q.length);}while(target===curI);
   pos=curI; place(pos,0); void reel.offsetHeight;
