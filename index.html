@@ -66,10 +66,11 @@ h1{animation:recede 2s cubic-bezier(.16,.84,.24,1) both}
 .sub,.machine,.controls,.dots,.tap{animation:fadeUp .8s ease both}
 .sub{animation-delay:1.3s}.machine{animation-delay:1.5s}.controls{animation-delay:1.7s}.dots,.tap{animation-delay:1.85s}
 @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.reel.spinning .slot{filter:blur(3px)}
-.reel .slot{transition:filter .25s ease}
-.window.landed .cw{animation:land .5s cubic-bezier(.3,1.6,.5,1)}
-@keyframes land{0%{transform:scale(.96)}100%{transform:scale(1)}}
+.window{transition:filter 1.1s ease}
+.window.blur{filter:blur(2.5px)}
+.reel{backface-visibility:hidden}
+.window.landed .cw{animation:land .7s cubic-bezier(.22,1,.36,1)}
+@keyframes land{0%{transform:scale(.985);opacity:.85}100%{transform:scale(1);opacity:1}}
 .echo q .w{display:inline-block;opacity:0;transform:translateY(6px);filter:blur(3px);transition:opacity .4s ease,transform .4s ease,filter .4s ease}
 .echo.show q .w{opacity:1;transform:none;filter:none}
 .echo .who,.echo .why,.echo .lab{opacity:0;transition:opacity .6s ease}
@@ -155,7 +156,7 @@ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function place(p, dur, ease){
   reel.style.transition = dur? `transform ${dur}ms ${ease||"cubic-bezier(.2,.8,.2,1)"}` : "none";
-  reel.style.transform = `translateY(${-p*slotH()}px)`;
+  reel.style.transform = `translate3d(0,${-p*slotH()}px,0)`;
 }
 function show(){
   const i=((pos%Q.length)+Q.length)%Q.length, q=Q[i];
@@ -187,11 +188,11 @@ function spin(){
   let target; do{ target=Math.floor(Math.random()*Q.length);}while(target===curI);
   pos=curI; place(pos,0); void reel.offsetHeight;
   echo.classList.add("hide"); hint.hidden=true;
-  pos = Q.length*20 + target; // ~20 full loops
-  reel.classList.add("spinning"); document.body.classList.add("spinning"); window.__warp=10;
-  place(pos, reduce?0:3200, "cubic-bezier(.1,.75,.15,1)");
-  setTimeout(()=>reel.classList.remove("spinning"), reduce?0:2200);
-  setTimeout(()=>{ document.body.classList.remove("spinning"); show(); recenter(); busy=false; const wn=document.querySelector(".window"); wn.classList.remove("landed"); void wn.offsetWidth; wn.classList.add("landed"); }, reduce?0:3250);
+  pos = Q.length*12 + target; // ~12 full loops
+  document.querySelector(".window").classList.add("blur"); document.body.classList.add("spinning"); window.__warp=10;
+  place(pos, reduce?0:3400, "cubic-bezier(.16,.84,.24,1)");
+  setTimeout(()=>document.querySelector(".window").classList.remove("blur"), reduce?0:1700);
+  setTimeout(()=>{ document.body.classList.remove("spinning"); show(); recenter(); busy=false; const wn=document.querySelector(".window"); wn.classList.remove("landed"); void wn.offsetWidth; wn.classList.add("landed"); }, reduce?0:3450);
 }
 document.getElementById("spin").onclick=spin;
 document.querySelector(".window").addEventListener("click",reveal);
