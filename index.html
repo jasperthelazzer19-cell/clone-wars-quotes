@@ -10,81 +10,75 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;700;800&family=Exo+2:ital,wght@0,400;0,600;1,400;1,600&display=swap">
 <style>
 :root{
-  --space:#02030a; --ink:#e9edf7; --dim:#97a1bd; --gold:#ffe81f; --blue:#4bd5ff; --red:#ff5a4e;
-  --glass:rgba(10,16,34,.7); --edge:rgba(120,160,255,.22);
+  --space:#030305; --ink:#e7e7e9; --dim:#8c8d94; --line:rgba(255,255,255,.16); --accent:#ffe81f;
   --display:"Oxanium","Arial Narrow",sans-serif; --body:"Exo 2",system-ui,sans-serif;
-  --slot:300px;
+  --slot:260px;
 }
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
 body{background:var(--space);color:var(--ink);font-family:var(--body);overflow-x:hidden}
 #stars{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
-.page{position:relative;z-index:1;min-height:100%;display:flex;flex-direction:column;align-items:center;
+.page{position:relative;z-index:1;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;
   padding:max(24px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
-header{text-align:center;max-width:860px}
-.kicker{font-family:var(--display);font-weight:700;letter-spacing:.32em;text-transform:uppercase;font-size:12px;color:var(--gold)}
-h1{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(32px,6vw,70px);line-height:.95;margin:12px 0 10px;letter-spacing:.04em;color:var(--gold);text-shadow:0 0 24px rgba(255,232,31,.25)}
-.sub{color:var(--dim);font-size:clamp(15px,1.7vw,18px);max-width:60ch;margin:0 auto;line-height:1.5}
-
-/* Roller */
-.machine{position:relative;margin-top:34px;width:min(980px,100%)}
-.window{position:relative;height:var(--slot);overflow:hidden;border-radius:16px;background:var(--glass);border:1px solid var(--edge);
-  box-shadow:0 20px 60px rgba(0,0,0,.55), inset 0 0 40px rgba(75,213,255,.06);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
-.window::before,.window::after{content:"";position:absolute;left:0;right:0;height:46px;z-index:2;pointer-events:none}
+header{text-align:center}
+h1{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(28px,4.6vw,50px);line-height:1;margin:0;letter-spacing:.06em}
+.sub{color:var(--dim);font-size:15px;margin:12px 0 0}
+.machine{position:relative;margin-top:36px;width:min(860px,100%)}
+.window{position:relative;height:var(--slot);overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.window::before,.window::after{content:"";position:absolute;left:0;right:0;height:40px;z-index:2;pointer-events:none}
 .window::before{top:0;background:linear-gradient(var(--space),transparent)}
 .window::after{bottom:0;background:linear-gradient(transparent,var(--space))}
 .reel{position:absolute;left:0;right:0;top:0;will-change:transform}
-.slot{height:var(--slot);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:28px 36px;gap:14px}
-.ep{font-family:var(--display);font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--blue)}
-.cw{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(22px,3.6vw,38px);line-height:1.12;letter-spacing:.03em;max-width:24ch;margin:0;text-wrap:balance}
-.marker{position:absolute;top:50%;transform:translateY(-50%);width:0;height:0;border-top:12px solid transparent;border-bottom:12px solid transparent;z-index:3}
-.marker.l{left:-18px;border-left:14px solid var(--gold)} .marker.r{right:-18px;border-right:14px solid var(--gold)}
-
-.echo{margin-top:20px;width:min(980px,100%);background:rgba(255,90,78,.07);border:1px solid rgba(255,90,78,.32);border-radius:14px;padding:22px 30px;text-align:center;
-  min-height:150px;display:flex;flex-direction:column;justify-content:center;gap:10px;transition:opacity .35s ease,transform .35s ease}
-.echo.hide{opacity:0;transform:translateY(8px)}
-.echo .lab{font-family:var(--display);font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--red)}
-.echo q{font-style:italic;font-size:clamp(18px,2.3vw,24px);line-height:1.4;quotes:"\201C" "\201D"}
-.echo .who{font-family:var(--display);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
-.echo .why{font-size:15px;color:var(--ink);opacity:.85;max-width:70ch;margin:4px auto 0;line-height:1.5}
-
-.controls{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap;justify-content:center}
-.controls button{all:unset;cursor:pointer;font-family:var(--display);font-weight:700;font-size:14px;letter-spacing:.18em;text-transform:uppercase;padding:12px 20px;border-radius:8px;border:1px solid var(--edge);color:var(--ink);background:rgba(10,16,34,.6)}
-.controls button:hover,.controls button:focus-visible{border-color:var(--blue);box-shadow:0 0 14px rgba(75,213,255,.35)}
-.controls .spin{background:var(--gold);color:#111;border-color:var(--gold)}
-.controls .spin:hover,.controls .spin:focus-visible{box-shadow:0 0 22px rgba(255,232,31,.6)}
-.controls button[disabled]{opacity:.4;pointer-events:none}
-.dots{display:flex;gap:8px;margin-top:18px}
-.dots button{all:unset;cursor:pointer;width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.25)}
-.dots button[aria-current="true"]{background:var(--gold);box-shadow:0 0 8px var(--gold)}
-.dots button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-.hint{margin-top:12px;color:var(--dim);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase}
-footer{margin-top:auto;padding-top:34px;text-align:center;color:var(--dim);font-size:12.5px}
-@media (max-width:640px){:root{--slot:260px}.slot{padding:22px 18px}.marker{display:none}.echo{padding:18px}}
+.slot{height:var(--slot);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px;gap:14px}
+.ep{font-size:13px;color:var(--dim)}
+.cw{font-family:var(--display);font-weight:600;font-size:clamp(22px,3.3vw,34px);line-height:1.2;max-width:26ch;margin:0;text-wrap:balance}
+.marker{display:none}
+.echo{margin-top:28px;width:min(700px,100%);text-align:center;min-height:170px;display:flex;flex-direction:column;gap:10px;transition:opacity .35s ease}
+.echo.hide{opacity:0;pointer-events:none}
+.window{cursor:pointer}
+.window:focus-visible{outline:1px solid var(--line);outline-offset:4px}
+.tap{margin-top:16px;font-size:13px;color:var(--dim);letter-spacing:.06em}
+.tap[hidden]{display:none}
+.echo .lab{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.echo q{font-style:italic;font-size:clamp(18px,2.1vw,22px);line-height:1.45;quotes:"\201C" "\201D"}
+.echo .who{font-size:14px;color:var(--dim)}
+.echo .why{font-size:15px;line-height:1.6;color:var(--dim);margin:6px auto 0;max-width:62ch}
+.controls{display:flex;gap:26px;margin-top:18px;align-items:center}
+.controls button{all:unset;cursor:pointer;font-size:15px;color:var(--dim)}
+.controls button:hover,.controls button:focus-visible{color:var(--ink)}
+.controls .spin{color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:9px 26px;letter-spacing:.12em;text-transform:uppercase;font-size:13px}
+.controls .spin:hover,.controls .spin:focus-visible{border-color:var(--accent);color:var(--accent)}
+.dots{display:flex;gap:9px;margin-top:20px}
+.dots button{all:unset;cursor:pointer;width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.25)}
+.dots button[aria-current="true"]{background:var(--accent)}
+.dots button:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+.hint{display:none}
+footer{padding-top:40px;text-align:center;color:var(--dim);font-size:12.5px}
+@media (max-width:640px){:root{--slot:230px}}
 </style>
 </head>
 <body>
 <canvas id="stars" aria-hidden="true"></canvas>
 <div class="page">
   <header>
-    <div class="kicker">The Clone Wars &nbsp;vs.&nbsp; The United States</div>
-    <h1>Echoes of the Republic</h1>
-    <p class="sub">Every episode of <em>The Clone Wars</em> opens with a one-line lesson before anything happens. American leaders gave the same warnings, some of them centuries earlier. Spin the roller.</p>
+        <h1>Echoes of the Republic</h1>
+    <p class="sub">Every Clone Wars episode opens with a lesson. American leaders said it first.</p>
   </header>
 
   <div class="machine">
     <span class="marker l" aria-hidden="true"></span><span class="marker r" aria-hidden="true"></span>
-    <div class="window" aria-live="polite"><div class="reel" id="reel"></div></div>
+    <div class="window" aria-live="polite" tabindex="0" role="button" aria-label="Show the American quote"><div class="reel" id="reel"></div></div>
   </div>
-
-  <section class="echo" id="echo" aria-live="polite"></section>
 
   <div class="controls">
-    <button id="prev" aria-label="Previous quote">▲ Prev</button>
+    <button id="prev" aria-label="Previous quote">↑ Prev</button>
     <button id="spin" class="spin">Spin</button>
-    <button id="next" aria-label="Next quote">Next ▼</button>
+    <button id="next" aria-label="Next quote">Next ↓</button>
   </div>
   <div class="dots" id="dots" aria-label="Choose a quote"></div>
+  <div class="tap" id="tap">Click the quote to see the American version</div>
+  <section class="echo hide" id="echo" aria-live="polite"></section>
+
   <div class="hint">↑ ↓ keys or scroll to roll · space to spin</div>
 
   <footer>USG&amp;E Final Project · Star Wars: The Clone Wars vs. the US Government · Opening quotes checked against Wookieepedia</footer>
@@ -119,7 +113,7 @@ const Q = [
 ];
 
 const reel=document.getElementById("reel"), echo=document.getElementById("echo"), dots=document.getElementById("dots");
-const COPIES=5; // repeat the list so the reel can spin far
+const COPIES=24; // repeat the list so the reel can spin far
 const total=Q.length*COPIES;
 for(let k=0;k<total;k++){
   const q=Q[k%Q.length]; const d=document.createElement("div"); d.className="slot";
@@ -128,7 +122,7 @@ for(let k=0;k<total;k++){
 Q.forEach((q,i)=>{const b=document.createElement("button"); b.setAttribute("aria-label","Quote "+(i+1)); b.onclick=()=>go(i, false); dots.appendChild(b);});
 
 const slotH=()=>document.querySelector(".slot").offsetHeight;
-let pos=Q.length*2; // start in the middle copy
+let pos=Q.length*2; // start near the top
 let busy=false;
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -139,12 +133,12 @@ function place(p, dur, ease){
 function show(){
   const i=((pos%Q.length)+Q.length)%Q.length, q=Q[i];
   [...dots.children].forEach((b,k)=>b.setAttribute("aria-current",k===i));
-  echo.classList.add("hide");
-  setTimeout(()=>{
-    echo.innerHTML=`<div class="lab">Echoed in America</div><q>${q.us}</q><div class="who">${q.who}</div><p class="why">${q.why}</p>`;
-    echo.classList.remove("hide");
-  }, 250);
+  echo.classList.add("hide"); revealed=false;
+  echo.innerHTML=`<div class="lab">In America</div><q>${q.us}</q><div class="who">${q.who}</div><p class="why">${q.why}</p>`;
+  hint.hidden=false;
 }
+let revealed=false; const hint=document.getElementById("tap");
+function reveal(){ if(busy||revealed) return; revealed=true; echo.classList.remove("hide"); hint.hidden=true; }
 function recenter(){ // keep pos inside the middle copy so we never run out of reel
   const i=((pos%Q.length)+Q.length)%Q.length; pos=Q.length*2+i; place(pos,0);
 }
@@ -161,17 +155,17 @@ function spin(){
   if(busy) return; busy=true;
   const curI=((pos%Q.length)+Q.length)%Q.length;
   let target; do{ target=Math.floor(Math.random()*Q.length);}while(target===curI);
-  const from=Q.length*0+curI; place(from,0); // jump to first copy (same quote, no visual change)
-  pos=from;
-  void reel.offsetHeight;
-  pos = Q.length*3 + target; // roll forward through ~3 copies
-  echo.classList.add("hide");
-  place(pos, reduce?0:2600, "cubic-bezier(.12,.75,.15,1)");
-  setTimeout(()=>{ show(); recenter(); busy=false; }, reduce?0:2650);
+  pos=curI; place(pos,0); void reel.offsetHeight;
+  echo.classList.add("hide"); hint.hidden=true;
+  pos = Q.length*20 + target; // ~20 full loops
+  place(pos, reduce?0:1500, "cubic-bezier(.05,.9,.2,1)");
+  setTimeout(()=>{ show(); recenter(); busy=false; }, reduce?0:1550);
 }
 document.getElementById("prev").onclick=()=>step(-1);
 document.getElementById("next").onclick=()=>step(1);
 document.getElementById("spin").onclick=spin;
+document.querySelector(".window").addEventListener("click",reveal);
+document.querySelector(".window").addEventListener("keydown",e=>{if(e.key==="Enter")reveal()});
 document.addEventListener("keydown",e=>{
   if(e.key==="ArrowDown"){e.preventDefault();step(1)}
   if(e.key==="ArrowUp"){e.preventDefault();step(-1)}
